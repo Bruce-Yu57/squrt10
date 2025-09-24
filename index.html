@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可愛根號學習站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-y: auto; /* 允許垂直滾動 */
+        }
+        /* 為面積文字增加陰影，使其在不同色塊上都清晰可見 */
+        .text-shadow {
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+
+    <div class="w-full max-w-5xl mx-auto p-4 md:p-6">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl md:text-4xl font-bold text-pink-500">可愛根號學習站 🎨</h1>
+            <p class="text-gray-500 mt-2">一起來探索根號的奧秘吧！</p>
+        </header>
+
+        <!-- 主要內容容器，縮短行距 -->
+        <div id="sqrt-list" class="space-y-4">
+            <!-- JavaScript 將會在這裡動態生成內容 -->
+        </div>
+    </div>
+
+    <script>
+        // 資料陣列：包含數字、根號值和對應的可愛顏色
+        const sqrtData = [
+            { num: 1,  sqrt: 1.0, color: 'bg-red-300' },
+            { num: 2,  sqrt: 1.4142135624, color: 'bg-orange-300' },
+            { num: 3,  sqrt: 1.7320508108, color: 'bg-amber-300' },
+            { num: 4,  sqrt: 2.0, color: 'bg-yellow-300' },
+            { num: 5,  sqrt: 2.2360679775, color: 'bg-lime-300' },
+            { num: 6,  sqrt: 2.4494897428, color: 'bg-green-300' },
+            { num: 7,  sqrt: 2.6457513110, color: 'bg-emerald-300' },
+            { num: 8,  sqrt: 2.8284271247, color: 'bg-teal-300' },
+            { num: 9,  sqrt: 3.0, color: 'bg-cyan-300' },
+            { num: 10, sqrt: 3.1622776602, color: 'bg-sky-300' }
+        ];
+
+        // 頁面載入後生成所有根號的顯示區塊
+        window.onload = () => {
+            const listContainer = document.getElementById('sqrt-list');
+            
+            // 定義正方形顯示的最大尺寸 (像素)
+            const MAX_SQUARE_SIZE = 150;
+
+            sqrtData.forEach(data => {
+                // 計算正方形大小
+                // 以根號10為基準進行縮放
+                const scale = data.sqrt / Math.sqrt(10);
+                const size = MAX_SQUARE_SIZE * scale;
+
+                // 創建每個根號的 HTML 結構 (更新版)
+                const itemHTML = `
+                    <div class="bg-white rounded-2xl shadow-lg p-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                        <!-- 左側：正方形視覺化 -->
+                        <div class="flex flex-col items-center justify-center p-4 bg-rose-100 rounded-xl h-56">
+                            <div style="width:${size}px; height:${size}px;" class="${data.color} rounded-lg shadow-md flex items-center justify-center">
+                                <p class="text-xl font-bold text-white text-shadow text-center leading-tight">面積<br>${data.num}</p>
+                            </div>
+                            <div class="text-center mt-3">
+                                <p class="text-md font-semibold text-rose-700">邊長：√${data.num}</p>
+                            </div>
+                        </div>
+
+                        <!-- 右側：數值顯示 -->
+                        <div class="flex flex-col items-center justify-center p-4 bg-sky-100 rounded-xl h-56">
+                            <div class="text-center">
+                                <p class="text-4xl md:text-5xl font-bold text-sky-700 mb-2">√<span class="text-5xl md:text-6xl">${data.num}</span></p>
+                                <p class="text-xl md:text-2xl text-sky-600 mb-1">≈</p>
+                                <p class="text-xl md:text-2xl font-mono text-sky-800 break-words">${data.sqrt.toFixed(10)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // 將創建好的 HTML 添加到容器中
+                listContainer.innerHTML += itemHTML;
+            });
+        };
+    </script>
+</body>
+</html>
+
